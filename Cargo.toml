@@ -1,0 +1,30 @@
+[package]
+name = "resolve-wheel"
+version = "0.4.9"
+edition = "2021"
+description = "A customizable radial command menu for DaVinci Resolve on Windows, with an experimental MCP configuration interface"
+license = "MIT"
+repository = "https://github.com/HeQiRuanRuan/ResolveWheel"
+publish = false
+
+[[bin]]
+name = "ResolveWheel"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+windows = { version = "0.58", features = ["Win32_System_Com", "Win32_UI_Accessibility"] }
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Graphics_GdiPlus", "Win32_Security",
+  "Win32_Security_Cryptography", "Win32_Networking_WinSock",
+  "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_LibraryLoader",
+  "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging"
+] }
+
+[profile.release]
+strip = true
+opt-level = 2

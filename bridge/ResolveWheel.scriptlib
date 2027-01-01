@@ -1,0 +1,44 @@
+-- Resolve/Fusion Lua startup library, Windows only. Never wait for the tool.
+-- The Rust process also owns a single-instance mutex across Lua contexts.
+local function startResolveWheel()
+    if _G.ResolveWheelLaunched then return end
+    if package and package.config and package.config:sub(1, 1) ~= "\\" then return end
+    local relative = [[%LOCALAPPDATA%\ResolveWheel\ResolveWheel.exe]]
+    local available, win = pcall(require, "ffi")
+    if not available then
+        if resolve and os and os.execute then
+            -- Use an ASCII-only command so cmd expands the Unicode user path.
+            _G.ResolveWheelLaunched = true
+            os.execute('if exist "' .. relative .. '" start "" /B "' .. relative .. '"')
+        else
+            print("ResolveWheel: use Workspace > Scripts > ResolveWheel Start in this environment.")
+        end
+        return
+    end
+    if win.os ~= "Windows" then return end
+    win.cdef[[
+        unsigned long __stdcall GetModuleFileNameW(void*, unsigned short*, unsigned long);
+        unsigned long __stdcall ExpandEnvironmentStringsW(const unsigned short*, unsigned short*, unsigned long);
+        unsigned long __stdcall GetFileAttributesW(const unsigned short*);
+        void* __stdcall ShellExecuteW(void*, const unsigned short*, const unsigned short*,
+                                       const unsigned short*, const unsigned short*, int);
+    ]]
+    local path = win.new("unsigned short[32768]")
+    local n = win.C.GetModuleFileNameW(nil, path, 32768)
+    local suffix = [[\resolve.exe]]
+    if n < #suffix or n >= 32768 then return end
+    for i = 1, #suffix do
+        local c = path[n - #suffix + i - 1]
+        if c > 127 or string.char(c):lower() ~= suffix:sub(i, i) then return end
+    end
+    local pattern = win.new("unsigned short[?]", #relative + 1)
+    for i = 1, #relative do pattern[i-1] = relative:byte(i) end
+    local size = win.C.ExpandEnvironmentStringsW(pattern, path, 32768)
+    if size == 0 or size > 32768 or win.C.GetFileAttributesW(path) == 0xffffffff then return end
+    local shell = win.load("shell32")
+    local result = shell.ShellExecuteW(nil, nil, path, nil, nil, 1)
+    if tonumber(win.cast("intptr_t", result)) > 32 then _G.ResolveWheelLaunched = true end
+end
+
+local ok, err = pcall(startResolveWheel)
+if not ok then print("ResolveWheel startup failed: " .. tostring(err)) end

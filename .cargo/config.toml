@@ -1,0 +1,3 @@
+# The bundled GNU ld cannot reliably open non-ASCII Windows output paths.
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"

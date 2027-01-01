@@ -1,0 +1,10 @@
+/target/
+/dist/
+/ui/test-output/
+/介绍视频/
+/预览/
+/达芬奇轮盘开发方案.md
+__pycache__/
+*.pyc
+debug.log
+*.tmp
