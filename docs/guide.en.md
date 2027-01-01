@@ -4,9 +4,15 @@
 
 ResolveWheel is a Rust desktop companion for DaVinci Resolve. Use a right-button drag or a keyboard shortcut to open a radial menu under the pointer. The inner ring has eight slots and the outer ring has sixteen. The center shows the selected action and shortcut. The wheel closes before it sends the command.
 
+## DaVinci Resolve version used for development and testing
+
+ResolveWheel was developed and tested with **DaVinci Resolve Studio 21.2.2.9** on Windows x64. **Earlier versions of Resolve may support only some features or may not run ResolveWheel at all.** The minimum compatible version has not been established.
+
+For example, older versions may lack the scripting APIs required to refresh the effects library or apply transitions directly.
+
 ## Get started
 
-The target platform is Windows x64. The project's reference environment is DaVinci Resolve Studio 21.2.2.9 in `%ProgramFiles%\Blackmagic Design\DaVinci Resolve`. The bridge uses Resolve's bundled ResolvePython and fuscript. Other versions, installation paths and external scripting permissions can affect compatibility. Chinese labels appear alongside their English meanings in this guide.
+Testing used Resolve’s default installation folder, `%ProgramFiles%\Blackmagic Design\DaVinci Resolve`. The bridge uses Resolve's bundled ResolvePython and fuscript. Custom installation paths and external scripting permissions can affect compatibility. Chinese labels appear alongside their English meanings in this guide.
 
 1. If you cloned the repository or downloaded a source archive, [build the executable](#build-and-test) first. A complete Windows package already contains `target\release\ResolveWheel.exe`. Extract the entire package before installation.
 2. Double-click **安装轮盘.cmd** (Install wheel) in the project or package root. This installs for the current Windows user. Installing a built package requires no administrator privileges, Rust toolchain or PowerShell 7.

@@ -2,6 +2,11 @@
 
 **DaVinci Resolve · Windows x64 · Rust · 0.4.9 · [MIT](LICENSE)**
 
+> [!IMPORTANT]
+> ResolveWheel 在 Windows x64 上使用 **DaVinci Resolve Studio 21.2.2.9** 开发和测试。**低版本的达芬奇可能无法使用本插件，或仅能使用部分功能。** 目前尚未确认最低兼容版本。
+>
+> ResolveWheel was developed and tested with **DaVinci Resolve Studio 21.2.2.9** on Windows x64. **Earlier versions of Resolve may support only some features or may not run ResolveWheel at all.** The minimum compatible version has not been established.
+
 **[下载安装包 · Download for Windows x64](https://github.com/HeQiRuanRuan/ResolveWheel/releases/download/v0.4.9/ResolveWheel-0.4.9-Windows-x64.zip)** · [SHA-256](https://github.com/HeQiRuanRuan/ResolveWheel/releases/download/v0.4.9/SHA256SUMS.txt) · [版本说明 · Release notes](https://github.com/HeQiRuanRuan/ResolveWheel/releases/tag/v0.4.9)
 
 [中文快速上手](#中文快速上手) · [English quick start](#english-quick-start) · [中文手册](docs/guide.zh-CN.md) · [English manual](docs/guide.en.md)
@@ -24,7 +29,7 @@ Hold the right mouse button and drag to open a radial menu in DaVinci Resolve. A
 
 **从源码构建**　GitHub 的 Source code 压缩包不含可执行程序。安装 Windows x64 Rust 工具链后，在项目根目录运行 `cargo build --release --locked`，生成 `target\release\ResolveWheel.exe` 后从第 2 步继续。[构建和测试说明](docs/guide.zh-CN.md#从源码构建)
 
-项目在默认路径安装的 DaVinci Resolve Studio 21.2.2.9 上验证过。其他版本、安装路径和外部脚本权限可能影响兼容性。界面目前为中文。
+测试时使用达芬奇的默认安装路径。自定义安装路径和外部脚本权限可能影响兼容性。轮盘界面目前为中文。
 
 ### 第一次使用
 
@@ -58,7 +63,7 @@ The wheel has 8 inner slots and 16 outer slots. Edit and Color have distinct def
 
 GitHub’s source archives contain no executable. Install a Windows x64 Rust toolchain, run `cargo build --release --locked` from the repository root and continue at step 2 once `target\release\ResolveWheel.exe` exists. See [build and test instructions](docs/guide.en.md#build-and-test).
 
-The project has been tested with DaVinci Resolve Studio 21.2.2.9 in its default installation folder. Other versions, paths and external scripting permissions may affect compatibility. The UI is currently in Chinese.
+Testing used Resolve’s default installation folder. Custom installation paths and external scripting permissions may affect compatibility. The UI is currently in Chinese.
 
 ### Try the wheel
 
