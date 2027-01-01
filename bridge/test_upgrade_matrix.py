@@ -75,6 +75,11 @@ def extract(archive, version, folder):
         if "LICENSE" in package.namelist():
             support.extend(["LICENSE", "THIRD_PARTY_NOTICES.txt", "docs/guide.zh-CN.md",
                             "docs/guide.en.md", "docs/images/settings.png"])
+            # Published packages predate the illustrated settings and effects walkthrough.
+            readme = package.read("README.md").decode("utf-8")
+            for image in ("docs/images/settings-entry.png", "docs/images/effects-library.png"):
+                if image in readme:
+                    support.append(image)
         for name in support:
             package.extract(name, folder)
         for key, name in SOURCES.items():

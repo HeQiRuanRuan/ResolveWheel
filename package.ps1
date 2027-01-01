@@ -13,6 +13,7 @@ $files = @(
     'install.ps1', 'uninstall.ps1', 'installer/WheelInstaller.cs',
     'LICENSE', 'THIRD_PARTY_NOTICES.txt', 'README.md',
     'docs/guide.zh-CN.md', 'docs/guide.en.md', 'docs/images/settings.png',
+    'docs/images/settings-entry.png', 'docs/images/effects-library.png',
     '安装轮盘.cmd', '卸载轮盘.cmd', '打开轮盘设置.cmd', '启动达芬奇与轮盘.cmd'
 )
 $dist = Join-Path $PSScriptRoot 'dist'
